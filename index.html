@@ -1,0 +1,1867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maruti: Awakening of Hanuman</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=IM+Fell+English:ital@0;1&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --saffron: #FF6B1A;
+    --saffron-light: #FF8C42;
+    --saffron-pale: #FFD4B2;
+    --gold: #D4A017;
+    --gold-bright: #FFD700;
+    --gold-pale: #FFF3CC;
+    --crimson: #8B0000;
+    --deep-crimson: #5C0000;
+    --teal-cyber: #00FFCC;
+    --teal-dim: #00A882;
+    --blue-cyber: #0099FF;
+    --midnight: #030B15;
+    --void: #010508;
+    --panel: #06111F;
+    --panel-light: #0A1E35;
+    --text-primary: #F0E8D8;
+    --text-secondary: #B8A888;
+    --text-muted: #6B5D4A;
+    --border-gold: rgba(212, 160, 23, 0.3);
+    --border-cyber: rgba(0, 255, 204, 0.2);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--void);
+    color: var(--text-primary);
+    font-family: 'Rajdhani', sans-serif;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ======= NAV ======= */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: linear-gradient(to bottom, rgba(1,5,8,0.95), transparent);
+    backdrop-filter: blur(2px);
+  }
+
+  .nav-logo {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1rem;
+    color: var(--gold-bright);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: color 0.3s;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0; right: 0;
+    height: 1px;
+    background: var(--saffron);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--saffron-light); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+
+  /* ======= HERO ======= */
+  #hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    padding: 8rem 2rem 4rem;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 60%, rgba(139,0,0,0.25) 0%, transparent 70%),
+      radial-gradient(ellipse 80% 40% at 50% 100%, rgba(212,160,23,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 30% at 80% 20%, rgba(0,153,255,0.08) 0%, transparent 60%),
+      linear-gradient(180deg, #010508 0%, #030B15 40%, #060F1C 100%);
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,255,204,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,255,204,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 20%, transparent 80%);
+  }
+
+  .hero-mandala {
+    position: absolute;
+    width: 700px;
+    height: 700px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0.06;
+    animation: slowspin 60s linear infinite;
+  }
+
+  @keyframes slowspin {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+  }
+
+  .hero-image-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .stock-img-hero {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.18;
+    filter: saturate(0.3) sepia(0.4);
+    mix-blend-mode: luminosity;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--teal-cyber);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    justify-content: center;
+  }
+
+  .hero-eyebrow::before, .hero-eyebrow::after {
+    content: '';
+    height: 1px;
+    width: 60px;
+    background: linear-gradient(to right, transparent, var(--teal-cyber));
+  }
+  .hero-eyebrow::after { background: linear-gradient(to left, transparent, var(--teal-cyber)); }
+
+  .hero-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(2.8rem, 7vw, 6rem);
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--gold-bright);
+    text-shadow: 0 0 80px rgba(255,215,0,0.4), 0 0 160px rgba(255,107,26,0.2);
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.02em;
+  }
+
+  .hero-subtitle-text {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
+    font-weight: 400;
+    letter-spacing: 0.3em;
+    color: var(--saffron-light);
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+  }
+
+  .hero-desc {
+    font-family: 'IM Fell English', serif;
+    font-size: clamp(1rem, 1.8vw, 1.25rem);
+    color: var(--text-secondary);
+    max-width: 640px;
+    margin: 0 auto 3rem;
+    line-height: 1.8;
+    font-style: italic;
+  }
+
+  .hero-cta-row {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    padding: 1rem 2.5rem;
+    background: linear-gradient(135deg, var(--saffron), var(--gold));
+    color: #000;
+    border: none;
+    clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-primary:hover {
+    background: linear-gradient(135deg, var(--gold-bright), var(--saffron-light));
+    transform: translateY(-2px);
+  }
+
+  .btn-outline {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    padding: 1rem 2.5rem;
+    background: transparent;
+    color: var(--teal-cyber);
+    border: 1px solid var(--teal-cyber);
+    clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-outline:hover {
+    background: rgba(0,255,204,0.1);
+    transform: translateY(-2px);
+  }
+
+  .hero-scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-muted);
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    animation: bounce 2s infinite;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--saffron), transparent);
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+
+  /* ======= SECTION COMMON ======= */
+  section {
+    position: relative;
+  }
+
+  .section-inner {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 6rem 4rem;
+  }
+
+  .section-label {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--teal-cyber);
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    color: var(--gold-bright);
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-body {
+    font-family: 'IM Fell English', serif;
+    font-size: 1.1rem;
+    line-height: 1.9;
+    color: var(--text-secondary);
+    max-width: 700px;
+  }
+
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--border-gold), transparent);
+    margin: 0;
+  }
+
+  /* ======= ABOUT ======= */
+  #about {
+    background: linear-gradient(180deg, var(--void) 0%, var(--midnight) 100%);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .about-visual {
+    position: relative;
+    aspect-ratio: 3/4;
+    border: 1px solid var(--border-gold);
+    overflow: hidden;
+  }
+
+  .about-visual::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(212,160,23,0.15), rgba(0,255,204,0.05));
+    z-index: 1;
+  }
+
+  .about-visual-img {
+    width: 100%;
+    height: 100%;
+    object-fit:contain;
+    filter: sepia(0.3) saturate(1.2);
+    transition: transform 0.6s;
+  }
+
+  .about-visual:hover .about-visual-img { transform: scale(1.05); }
+
+  .about-corner {
+    position: absolute;
+    width: 40px; height: 40px;
+    border-color: var(--saffron);
+    border-style: solid;
+    z-index: 2;
+  }
+
+  .corner-tl { top: 12px; left: 12px; border-width: 2px 0 0 2px; }
+  .corner-br { bottom: 12px; right: 12px; border-width: 0 2px 2px 0; }
+
+  .about-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+
+  .tag {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border: 1px solid var(--border-cyber);
+    color: var(--teal-cyber);
+    background: rgba(0,255,204,0.05);
+  }
+
+  .tag.gold {
+    border-color: var(--border-gold);
+    color: var(--gold);
+    background: rgba(212,160,23,0.05);
+  }
+
+  /* ======= CHARACTERS ======= */
+  #characters {
+    background: var(--midnight);
+    overflow: hidden;
+  }
+
+  .chars-header {
+    text-align: center;
+    margin-bottom: 5rem;
+  }
+
+  .chars-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .char-card {
+    position: relative;
+    aspect-ratio: 2/3;
+    overflow: hidden;
+    cursor: pointer;
+    group: true;
+  }
+
+  .char-card:hover .char-img { transform: scale(1.08); filter: sepia(0.1) saturate(1.3); }
+  .char-card:hover .char-overlay { opacity: 1; }
+  .char-card:hover .char-info { transform: translateY(0); }
+
+  .char-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: sepia(0.4) saturate(0.8);
+    transition: all 0.5s;
+  }
+
+  .char-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(1,5,8,0.95) 0%, rgba(1,5,8,0.4) 50%, transparent 100%);
+    opacity: 0.7;
+    transition: opacity 0.4s;
+  }
+
+  .char-info {
+    position: absolute;
+    bottom: 0;
+    left: 0; right: 0;
+    padding: 2rem 1.5rem;
+    transform: translateY(20px);
+    transition: transform 0.4s;
+  }
+
+  .char-role {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--teal-cyber);
+    margin-bottom: 0.4rem;
+  }
+
+  .char-name {
+    font-family: 'Cinzel', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--gold-bright);
+    margin-bottom: 0.6rem;
+  }
+
+  .char-desc {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+
+  .char-tag-row {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.8rem;
+    flex-wrap: wrap;
+  }
+
+  .char-tag {
+    font-size: 0.65rem;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.6rem;
+    background: rgba(255,107,26,0.2);
+    border: 1px solid rgba(255,107,26,0.4);
+    color: var(--saffron-light);
+  }
+
+  /* wide card for first character */
+  .char-card.wide { grid-column: span 2; aspect-ratio: 16/9; }
+
+  /* ======= LEVELS ======= */
+  #levels {
+    background: linear-gradient(180deg, var(--midnight) 0%, #040C1A 100%);
+  }
+
+  .levels-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: end;
+    margin-bottom: 4rem;
+  }
+
+  .level-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .level-item {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 0;
+    position: relative;
+    cursor: pointer;
+  }
+
+  .level-item + .level-item::before {
+    content: '';
+    position: absolute;
+    left: 38px;
+    top: -1px;
+    bottom: calc(100% - 0px);
+    width: 1px;
+    background: var(--border-gold);
+  }
+
+  .level-num-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1.5rem 0;
+  }
+
+  .level-num {
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--border-gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--gold);
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    background: rgba(212,160,23,0.08);
+    transition: all 0.3s;
+    flex-shrink: 0;
+  }
+
+  .level-line {
+    flex: 1;
+    width: 1px;
+    background: var(--border-gold);
+    min-height: 20px;
+    margin-top: 4px;
+  }
+
+  .level-body {
+    padding: 1.5rem 1.5rem 1.5rem 0;
+    border-bottom: 1px solid rgba(212,160,23,0.1);
+    transition: all 0.3s;
+  }
+
+  .level-item:hover .level-num {
+    background: rgba(255,107,26,0.25);
+    border-color: var(--saffron);
+    color: var(--saffron-light);
+  }
+
+  .level-item:hover .level-body { padding-left: 0.5rem; }
+
+  .level-siddhi {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--teal-cyber);
+    margin-bottom: 0.3rem;
+  }
+
+  .level-title {
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.4rem;
+  }
+
+  .level-setting {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
+  .level-detail-panel {
+    background: var(--panel);
+    border: 1px solid var(--border-gold);
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .level-detail-panel::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(to right, transparent, var(--saffron), transparent);
+  }
+
+  .level-panel-img {
+    width: 100%;
+    aspect-ratio: 16/10;
+    object-fit: cover;
+    margin-bottom: 1.5rem;
+    filter: sepia(0.3) saturate(1.1);
+  }
+
+  .level-panel-num {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 5rem;
+    font-weight: 900;
+    color: rgba(212,160,23,0.08);
+    position: absolute;
+    top: 1rem;
+    right: 1.5rem;
+    line-height: 1;
+  }
+
+  .panel-siddhi-name {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--saffron);
+    margin-bottom: 0.5rem;
+  }
+
+  .panel-level-title {
+    font-family: 'Cinzel', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--gold-bright);
+    margin-bottom: 1rem;
+  }
+
+  .panel-desc {
+    font-family: 'IM Fell English', serif;
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: var(--text-secondary);
+    margin-bottom: 1.5rem;
+  }
+
+  .panel-unlock {
+    padding: 0.75rem 1rem;
+    background: rgba(0,255,204,0.06);
+    border-left: 2px solid var(--teal-cyber);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.9rem;
+    color: var(--teal-cyber);
+  }
+
+  .panel-unlock span { color: var(--text-secondary); }
+
+  /* ======= SIDDHIS ======= */
+  #siddhis {
+    background: var(--void);
+  }
+
+  .siddhis-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--border-gold);
+    border: 1px solid var(--border-gold);
+    margin-top: 4rem;
+  }
+
+  .siddhi-card {
+    background: var(--midnight);
+    padding: 2rem 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+
+  .siddhi-card:hover { background: var(--panel-light); }
+
+  .siddhi-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(to right, var(--saffron), var(--gold));
+    transform: scaleX(0);
+    transition: transform 0.3s;
+    transform-origin: left;
+  }
+
+  .siddhi-card:hover::before { transform: scaleX(1); }
+
+  .siddhi-icon {
+    width: 50px;
+    height: 50px;
+    margin-bottom: 1rem;
+  }
+
+  .siddhi-name {
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 0.25rem;
+  }
+
+  .siddhi-sanskrit {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: 0.85rem;
+    color: var(--teal-dim);
+    margin-bottom: 0.75rem;
+  }
+
+  .siddhi-desc {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* ======= FEATURES ======= */
+  #features {
+    background: linear-gradient(180deg, #040C1A 0%, var(--midnight) 100%);
+  }
+
+  .features-header {
+    text-align: center;
+    margin-bottom: 5rem;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+
+  .feature-card {
+    padding: 2.5rem 2rem;
+    border: 1px solid var(--border-gold);
+    background: rgba(10,30,53,0.5);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s;
+  }
+
+  .feature-card:hover {
+    border-color: rgba(255,107,26,0.5);
+    background: rgba(10,30,53,0.9);
+    transform: translateY(-4px);
+  }
+
+  .feature-card::after {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 60px; height: 60px;
+    border-right: 1px solid var(--saffron);
+    border-top: 1px solid var(--saffron);
+    opacity: 0.4;
+  }
+
+  .feature-icon {
+    width: 56px;
+    height: 56px;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .feature-title {
+    font-family: 'Cinzel', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.75rem;
+  }
+
+  .feature-desc {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  /* ======= GALLERY ======= */
+  #gallery {
+    background: var(--void);
+    padding-bottom: 0;
+  }
+
+  .gallery-header {
+    text-align: center;
+    padding: 6rem 4rem 3rem;
+  }
+
+  .gallery-mosaic {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: repeat(2, 280px);
+    gap: 4px;
+  }
+
+  .gal-item {
+    overflow: hidden;
+    position: relative;
+  }
+
+  .gal-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: sepia(0.25) saturate(1.1);
+    transition: all 0.5s;
+  }
+
+  .gal-item:hover img { transform: scale(1.08); filter: sepia(0.1) saturate(1.4); }
+
+  .gal-item::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,107,26,0.1), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .gal-item:hover::after { opacity: 1; }
+
+  .gal-1 { grid-column: span 5; grid-row: span 2; }
+  .gal-2 { grid-column: span 4; }
+  .gal-3 { grid-column: span 3; }
+  .gal-4 { grid-column: span 4; }
+  .gal-5 { grid-column: span 3; }
+
+  /* ======= ANTAGONIST ======= */
+  #antagonist {
+    background: linear-gradient(180deg, var(--void) 0%, #0A0005 50%, var(--void) 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  #antagonist::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 50% 70% at 80% 50%, rgba(90,0,0,0.3) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 10% 50%, rgba(0,100,200,0.08) 0%, transparent 60%);
+  }
+
+  .antagonist-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .antagonist-text { order: 1; }
+  .antagonist-visual { order: 2; position: relative; }
+
+  .antag-img {
+    width: 100%;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    filter: sepia(0.5) saturate(1.2) hue-rotate(-10deg);
+  }
+
+  .antag-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, transparent 50%, var(--void));
+  }
+
+  .antag-glow {
+    position: absolute;
+    bottom: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 40px;
+    background: rgba(139,0,0,0.5);
+    filter: blur(30px);
+  }
+
+  .augment-list {
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .augment-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    background: rgba(90,0,0,0.15);
+    border-left: 2px solid var(--crimson);
+  }
+
+  .augment-num {
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    color: var(--crimson);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .augment-text {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  /* ======= CLIMAX ======= */
+  #climax {
+    background: linear-gradient(180deg, var(--void), var(--midnight));
+    text-align: center;
+  }
+
+  .climax-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 8rem 4rem;
+  }
+
+  .climax-quote {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--gold-bright);
+    margin-bottom: 2rem;
+    text-shadow: 0 0 60px rgba(255,215,0,0.3);
+  }
+
+  .climax-body {
+    font-family: 'IM Fell English', serif;
+    font-size: 1.15rem;
+    line-height: 1.9;
+    color: var(--text-secondary);
+    font-style: italic;
+    margin-bottom: 3rem;
+  }
+
+  .climax-divider {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    justify-content: center;
+    margin: 3rem 0;
+  }
+
+  .climax-divider::before, .climax-divider::after {
+    content: '';
+    height: 1px;
+    width: 100px;
+    background: linear-gradient(to right, transparent, var(--gold));
+  }
+
+  .climax-divider::after { background: linear-gradient(to left, transparent, var(--gold)); }
+
+  .om-symbol {
+    font-size: 2.5rem;
+    color: var(--gold);
+  }
+
+  /* ======= FOOTER ======= */
+  footer {
+    background: var(--void);
+    border-top: 1px solid var(--border-gold);
+    padding: 3rem 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-logo {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.2rem;
+    color: var(--gold-bright);
+  }
+
+  .footer-copy {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .footer-links a {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .footer-links a:hover { color: var(--saffron); }
+
+  /* ======= SCROLLED ANIMATIONS ======= */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ======= LEVEL TABS JS ======= */
+  .active-level .level-num {
+    background: rgba(255,107,26,0.3);
+    border-color: var(--saffron);
+    color: var(--saffron-light);
+  }
+
+  /* ======= RESPONSIVE ======= */
+  @media (max-width: 1100px) {
+    .about-grid, .antagonist-grid, .levels-header { grid-template-columns: 1fr; gap: 3rem; }
+    .chars-grid { grid-template-columns: 1fr 1fr; }
+    .char-card.wide { grid-column: span 2; }
+    .siddhis-grid { grid-template-columns: repeat(2, 1fr); }
+    .features-grid { grid-template-columns: 1fr 1fr; }
+    nav { padding: 1.2rem 2rem; }
+    .section-inner { padding: 4rem 2rem; }
+  }
+
+  @media (max-width: 700px) {
+    .nav-links { display: none; }
+    .chars-grid { grid-template-columns: 1fr; }
+    .char-card.wide { grid-column: span 1; aspect-ratio: 3/4; }
+    .siddhis-grid { grid-template-columns: 1fr; }
+    .features-grid { grid-template-columns: 1fr; }
+    .gallery-mosaic { grid-template-rows: repeat(5, 200px); }
+    .gal-1, .gal-2, .gal-3, .gal-4, .gal-5 { grid-column: span 12; grid-row: span 1; }
+    footer { flex-direction: column; align-items: flex-start; }
+    .footer-links { flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Maruti</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#characters">Characters</a></li>
+    <li><a href="#levels">Levels</a></li>
+    <li><a href="#siddhis">Siddhis</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+
+  <!-- Mandala SVG background -->
+  <svg class="hero-mandala" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="200" cy="200" r="195" stroke="#D4A017" stroke-width="0.5"/>
+    <circle cx="200" cy="200" r="160" stroke="#D4A017" stroke-width="0.5"/>
+    <circle cx="200" cy="200" r="120" stroke="#D4A017" stroke-width="0.5"/>
+    <circle cx="200" cy="200" r="80" stroke="#D4A017" stroke-width="0.5"/>
+    <circle cx="200" cy="200" r="40" stroke="#D4A017" stroke-width="1"/>
+    <!-- Petals -->
+    <g stroke="#D4A017" stroke-width="0.5">
+      <line x1="200" y1="5" x2="200" y2="395"/>
+      <line x1="5" y1="200" x2="395" y2="200"/>
+      <line x1="58" y1="58" x2="342" y2="342"/>
+      <line x1="342" y1="58" x2="58" y2="342"/>
+      <line x1="130" y1="10" x2="270" y2="390"/>
+      <line x1="10" y1="130" x2="390" y2="270"/>
+      <line x1="270" y1="10" x2="130" y2="390"/>
+      <line x1="10" y1="270" x2="390" y2="130"/>
+    </g>
+    <!-- Lotus petals -->
+    <g stroke="#FF6B1A" stroke-width="0.5" fill="none">
+      <ellipse cx="200" cy="120" rx="20" ry="50" transform="rotate(0 200 200)"/>
+      <ellipse cx="200" cy="120" rx="20" ry="50" transform="rotate(45 200 200)"/>
+      <ellipse cx="200" cy="120" rx="20" ry="50" transform="rotate(90 200 200)"/>
+      <ellipse cx="200" cy="120" rx="20" ry="50" transform="rotate(135 200 200)"/>
+      <ellipse cx="200" cy="120" rx="20" ry="50" transform="rotate(180 200 200)"/>
+      <ellipse cx="200" cy="120" rx="20" ry="50" transform="rotate(225 200 200)"/>
+      <ellipse cx="200" cy="120" rx="20" ry="50" transform="rotate(270 200 200)"/>
+      <ellipse cx="200" cy="120" rx="20" ry="50" transform="rotate(315 200 200)"/>
+    </g>
+  </svg>
+
+  <div class="hero-image-placeholder">
+    <!-- Replace with a dramatic hero illustration/key art -->
+    <img class="stock-img-hero" src="https://images.unsplash.com/photo-1534447677768-be436bb09401?w=1800&q=80" alt="Hero background – ancient temple at dusk" />
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">An Epic Action-Adventure</div>
+    <h1 class="hero-title">MARUTI</h1>
+    <div class="hero-subtitle-text">Awakening of Hanuman</div>
+    <p class="hero-desc">
+      When a divine warrior forgets his own power, a boy destined by fate must walk through 8 trials,
+      unlock ancient Siddhis, and become the vessel of a god — to save a world consumed by Kali's digital darkness.
+    </p>
+    <div class="hero-cta-row">
+      <a href="#about" class="btn-primary">Explore the World</a>
+      <a href="#levels" class="btn-outline">View All Levels</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll-hint">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-visual fade-up">
+        <!-- Replace with key art of Kashi slums / dystopian cityscape -->
+        <img class="about-visual-img" src="poster.svg" alt="Dystopian ancient city – Kashi reimagined" />
+        <div class="about-corner corner-tl"></div>
+        <div class="about-corner corner-br"></div>
+      </div>
+      <div class="fade-up">
+        <div class="section-label">The World</div>
+        <h2 class="section-title">A Dystopian Kaliyuga</h2>
+        <p class="section-body">
+          Between the age of Dwapar and the coming of Kaliyuga, a great darkness fell. Kali Purusha — the demon of
+          this age — has extended his reach across all of humanity, not through brute force, but through technology.
+          AI. Surveillance. Neural control.
+        </p>
+        <br>
+        <p class="section-body">
+          World leaders are his puppets. Sacred sites are server farms. The ancient gods are silent —
+          and Hanuman, the mightiest of all, has forgotten who he is.
+          Only one soul can change this: a 17-year-old street orphan from the slums of Kashi, named Maruti.
+        </p>
+        <div class="about-tags">
+          <span class="tag gold">Hindu Mythology</span>
+          <span class="tag gold">Cyberpunk</span>
+          <span class="tag">Action RPG</span>
+          <span class="tag">Open-Linear World</span>
+          <span class="tag">8 Siddhis</span>
+          <span class="tag">9 Nidhis</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CHARACTERS -->
+<section id="characters">
+  <div class="section-inner">
+    <div class="chars-header fade-up">
+      <div class="section-label">The Players of Fate</div>
+      <h2 class="section-title">Characters</h2>
+    </div>
+  </div>
+
+  <div class="chars-grid">
+
+    <!-- Maruti – wide card -->
+    <div class="char-card wide fade-up">
+      <!-- Replace with Maruti key art / concept art -->
+      <img class="char-img" src="maruti.png" alt="Maruti – the protagonist, a young warrior in ancient ruins" />
+      <div class="char-overlay"></div>
+      <div class="char-info">
+        <div class="char-role">Protagonist · The Vessel</div>
+        <div class="char-name">Maruti</div>
+        <div class="char-desc">A street-smart orphan from the slums of Kashi. Chosen not by the gods, but by fate itself. With each Siddhi he unlocks, his body transforms — canine teeth sharpen, a spectral Vanara tail forms from Prana, and his stature grows until he is no longer a boy, but a god made flesh.</div>
+        <div class="char-tag-row">
+          <span class="char-tag">Bhakti</span>
+          <span class="char-tag">Shakti</span>
+          <span class="char-tag">Brahmacharya</span>
+          <span class="char-tag">8 Siddhis</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Kali Purusha -->
+    <div class="char-card fade-up">
+      <!-- Replace with dark, tech-god antagonist art -->
+      <img class="char-img" src="kali.png" alt="Kali Purusha – the techno-deity antagonist" />
+      <div class="char-overlay"></div>
+      <div class="char-info">
+        <div class="char-role">Antagonist · Techno-Deity</div>
+        <div class="char-name">Kali Purusha</div>
+        <div class="char-desc">He is not just a demon — he is the spirit of an entire age. His fortress, the Iron Citadel, sits at the intersection of the physical and digital realms. He has replaced divine Siddhis with synthetic augmentations — nanotech, anti-gravity, AI armies.</div>
+        <div class="char-tag-row">
+          <span class="char-tag">Iron Citadel</span>
+          <span class="char-tag">God-Slayer Railgun</span>
+          <span class="char-tag">8 Augmentations</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Kalki -->
+    <div class="char-card fade-up">
+      <!-- Replace with Kalki – divine warrior, sword, horse concept art -->
+      <img class="char-img" src="kalki.png" alt="Kalki – the divine warrior of the new age" />
+      <div class="char-overlay"></div>
+      <div class="char-info">
+        <div class="char-role">Ally · The Tenth Avatar</div>
+        <div class="char-name">Kalki</div>
+        <div class="char-desc">The prophesied destroyer of Kaliyuga, wielding the cracked sword Ratnamaru. He started the war against Kali alone — but he needs Hanuman to shield and strengthen what precision alone cannot break.</div>
+        <div class="char-tag-row">
+          <span class="char-tag">Ratnamaru Sword</span>
+          <span class="char-tag">Tenth Avatar</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hanuman -->
+    <div class="char-card fade-up">
+      <!-- Replace with Hanuman – ancient, sleeping, awakening divine form -->
+      <img class="char-img" src="hanuman.png" alt="Hanuman – the slumbering divine force within" />
+      <div class="char-overlay"></div>
+      <div class="char-info">
+        <div class="char-role">Deity · The Forgotten God</div>
+        <div class="char-name">Hanuman</div>
+        <div class="char-desc">Maha-Vira. The Mountain-Lifter. Blessed with Asht Siddhi and Nav Nidhi. In the age between Dwapar and Kali, his memories faded into silence. He is present in every trial — waiting in the marrow of Maruti's bones — to be remembered.</div>
+        <div class="char-tag-row">
+          <span class="char-tag">Chiranjivi</span>
+          <span class="char-tag">Asht Siddhi</span>
+          <span class="char-tag">Nav Nidhi</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sugriva -->
+    <div class="char-card fade-up">
+      <!-- Replace with digital-spirit guardian in ruins -->
+      <img class="char-img" src="sugriv.png" alt="Sugriva – digital consciousness trapped in a terminal" />
+      <div class="char-overlay"></div>
+      <div class="char-info">
+        <div class="char-role">Guide · Level 1</div>
+        <div class="char-name">Sugriva</div>
+        <div class="char-desc">The spirit of the Vanara king, now a digital consciousness trapped inside a rusted terminal in the Junkyard of Kishkindha. He remembers Hanuman. He remembers what must be done.</div>
+        <div class="char-tag-row">
+          <span class="char-tag">Digital Spirit</span>
+          <span class="char-tag">Kishkindha</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Shiva -->
+    <div class="char-card fade-up">
+      <!-- Replace with cosmic/ethereal Shiva in code-universe -->
+      <img class="char-img" src="shiva.png" alt="Lord Shiva appearing in the code of the universe" />
+      <div class="char-overlay"></div>
+      <div class="char-info">
+        <div class="char-role">Divine Trial · Level 7</div>
+        <div class="char-name">Lord Shiva</div>
+        <div class="char-desc">He appears on the Frozen Peaks of Kailash as a Mahayogi — not in flesh, but as patterns in the code of the universe itself. The Trial of Lordship. His corrupted guardian Nandi stands as the ultimate test before the final ascent.</div>
+        <div class="char-tag-row">
+          <span class="char-tag">Mahayogi</span>
+          <span class="char-tag">Kailash</span>
+          <span class="char-tag">Isitva Trial</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- LEVELS -->
+<section id="levels">
+  <div class="section-inner">
+    <div class="levels-header fade-up">
+      <div>
+        <div class="section-label">The Eight Trials</div>
+        <h2 class="section-title">Levels & Journeys</h2>
+        <p class="section-body">Each level is a massive open-linear zone. Each holds a Nidhi — a divine treasure that unlocks a Siddhi and awakens a fragment of Hanuman's lost memory.</p>
+      </div>
+      <div class="level-detail-panel" id="levelPanel">
+        <div class="level-panel-num" id="panelNum">1</div>
+        <!-- Replace with screenshot/concept art of the first level -->
+        <img class="level-panel-img" id="panelImg" src="trailofsize.png" alt="Level screenshot" />
+        <div class="panel-siddhi-name" id="panelSiddhi">Anima Siddhi · Level 1</div>
+        <div class="panel-level-title" id="panelTitle">The Trial of Size</div>
+        <p class="panel-desc" id="panelDesc">In the Junkyard of Kishkindha, Sugriva's digital ghost leads Maruti to the Mahapadma Nidhi. A giant mechanical Vali-Bot, forged from scrap and malice, stands between Maruti and his first power.</p>
+        <div class="panel-unlock"><span>Power Unlocked: </span><span id="panelUnlock">Shrink to atom-size. Infiltrate laser grids. Become invisible in plain sight.</span></div>
+      </div>
+    </div>
+
+    <div class="level-timeline" id="levelTimeline">
+
+      <div class="level-item active-level" data-level="1"
+           data-num="1" data-siddhi="Anima Siddhi · Level 1" data-title="The Trial of Size"
+           data-setting="Junkyard of Kishkindha"
+           data-desc="In the Junkyard of Kishkindha, Sugriva's digital ghost leads Maruti to the Mahapadma Nidhi. A giant mechanical Vali-Bot, forged from scrap and malice, stands between Maruti and his first power."
+           data-unlock="Shrink to atom-size. Infiltrate laser grids. Become invisible in plain sight."
+           data-img="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80">
+        <div class="level-num-col">
+          <div class="level-num">I</div>
+          <div class="level-line"></div>
+        </div>
+        <div class="level-body">
+          <div class="level-siddhi">Anima · Minimize</div>
+          <div class="level-title">The Trial of Size</div>
+          <div class="level-setting">Junkyard of Kishkindha · Boss: Vali-Bot</div>
+        </div>
+      </div>
+
+      <div class="level-item" data-level="2"
+           data-num="2" data-siddhi="Laghima Siddhi · Level 2" data-title="The Trial of Weight"
+           data-setting="Sky-City of Amaravati"
+           data-desc="High above the clouds, the Sky-City of Amaravati floats on anti-gravity pylons stolen from the god Vayu. An Akashvani — a celestial voice — echoes through the electric winds. Maruti must reach the peak without ever touching the ground."
+           data-unlock="Double-jump, glide on wind currents, and air-dash at blinding speed."
+           data-img="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80">
+        <div class="level-num-col">
+          <div class="level-num">II</div>
+          <div class="level-line"></div>
+        </div>
+        <div class="level-body">
+          <div class="level-siddhi">Laghima · Weightless</div>
+          <div class="level-title">The Trial of Weight</div>
+          <div class="level-setting">Sky-City of Amaravati · Encounter: Vayu Akashvani</div>
+        </div>
+      </div>
+
+      <div class="level-item" data-level="3"
+           data-num="3" data-siddhi="Garima Siddhi · Level 3" data-title="The Trial of Burden"
+           data-setting="Sunken Ram Setu"
+           data-desc="Beneath the Indian Ocean, the ancient Ram Setu lies submerged — stones that once bore armies, now home to Kali's undersea data cables. Vibhishana appears, testing Maruti's resolve to stand unmoved against the Tidal Waves of Maya."
+           data-unlock="Become immovable. Block crushing boss attacks. Trigger ancient pressure plates."
+           data-img="https://images.unsplash.com/photo-1518495973542-4542c06a5843?w=800&q=80">
+        <div class="level-num-col">
+          <div class="level-num">III</div>
+          <div class="level-line"></div>
+        </div>
+        <div class="level-body">
+          <div class="level-siddhi">Garima · Immovable Weight</div>
+          <div class="level-title">The Trial of Burden</div>
+          <div class="level-setting">Sunken Ram Setu · Encounter: Vibhishana</div>
+        </div>
+      </div>
+
+      <div class="level-item" data-level="4"
+           data-num="4" data-siddhi="Mahima Siddhi · Level 4" data-title="The Trial of Expansion"
+           data-setting="Dandakaranya Bio-Lab"
+           data-desc="The ancient Burning Forest of Dandakaranya has been reimagined as Kali's bio-engineering megaplex. Simhika 2.0 — a biological monstrosity that devours shadows — stalks the neon corridors, consuming every darkness Maruti casts."
+           data-unlock="Transform into a colossus for a limited time. Crush skyscraper-sized mechs bare-handed."
+           data-img="https://images.unsplash.com/photo-1502082553048-f009c37129b9?w=800&q=80">
+        <div class="level-num-col">
+          <div class="level-num">IV</div>
+          <div class="level-line"></div>
+        </div>
+        <div class="level-body">
+          <div class="level-siddhi">Mahima · Expand to Infinity</div>
+          <div class="level-title">The Trial of Expansion</div>
+          <div class="level-setting">Dandakaranya Bio-Lab · Boss: Simhika 2.0</div>
+        </div>
+      </div>
+
+      <div class="level-item" data-level="5"
+           data-num="5" data-siddhi="Prapti Siddhi · Level 5" data-title="The Trial of Reach"
+           data-setting="The Lunar Observatory"
+           data-desc="Orbiting high above the corrupted Earth, a Lunar Observatory holds the memory of the moment young Hanuman leaped for the sun, mistaking it for a ripe mango. A vision of Surya awaits — and this time, Maruti must reach, not for fruit, but for truth."
+           data-unlock="Teleport short distances. Pull objects and enemies across space with divine magnetism."
+           data-img="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=800&q=80">
+        <div class="level-num-col">
+          <div class="level-num">V</div>
+          <div class="level-line"></div>
+        </div>
+        <div class="level-body">
+          <div class="level-siddhi">Prapti · Reach Any Point</div>
+          <div class="level-title">The Trial of Reach</div>
+          <div class="level-setting">Lunar Observatory · Encounter: Vision of Surya</div>
+        </div>
+      </div>
+
+      <div class="level-item" data-level="6"
+           data-num="6" data-siddhi="Prakamya Siddhi · Level 6" data-title="The Trial of Will"
+           data-setting="Astral Tunnels of Patala"
+           data-desc="Ahiravan, the master of illusions and sorcery, rules the Astral Tunnels of Patala — a mind-bending dimension where the environment reshapes itself to Maruti's every movement. Nothing is real. Every wall could be a door. Every door, a trap."
+           data-unlock="Breathe underwater. Walk through fire. See through Kali's holographic disguises."
+           data-img="https://images.unsplash.com/photo-1534054301519-4b5d80891f43?w=800&q=80">
+        <div class="level-num-col">
+          <div class="level-num">VI</div>
+          <div class="level-line"></div>
+        </div>
+        <div class="level-body">
+          <div class="level-siddhi">Prakamya · Irresistible Will</div>
+          <div class="level-title">The Trial of Will</div>
+          <div class="level-setting">Astral Tunnels of Patala · Boss: Ahiravan</div>
+        </div>
+      </div>
+
+      <div class="level-item" data-level="7"
+           data-num="7" data-siddhi="Isitva Siddhi · Level 7" data-title="The Trial of Lordship"
+           data-setting="Frozen Peaks of Mount Kailash"
+           data-desc="On the eternal, frost-locked peaks of Kailash, Lord Shiva appears as a Mahayogi — not in human form, but woven into the mathematical fabric of the cosmos itself. His corrupted guardian, Nandi, driven mad by Kali's neural spikes, stands as the final gate."
+           data-unlock="Command lightning. Control the weather. Disrupt Kali's electronics with storms of divine will."
+           data-img="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=800&q=80">
+        <div class="level-num-col">
+          <div class="level-num">VII</div>
+          <div class="level-line"></div>
+        </div>
+        <div class="level-body">
+          <div class="level-siddhi">Isitva · Absolute Lordship</div>
+          <div class="level-title">The Trial of Lordship</div>
+          <div class="level-setting">Frozen Peaks of Kailash · Boss: Corrupted Nandi</div>
+        </div>
+      </div>
+
+      <div class="level-item" data-level="8"
+           data-num="8" data-siddhi="Vasitva Siddhi · Level 8" data-title="The Trial of Control"
+           data-setting="The Iron Citadel"
+           data-desc="The final level. Kali's fortress at the nexus of the physical and digital worlds. Sage Vishwamitra appears in a dying data-stream, delivering the last teaching: total mastery over one's own senses is the only power that cannot be hacked, bought, or corrupted."
+           data-unlock="Tame any beast. Turn Kali's own AI soldiers against their master."
+           data-img="https://images.unsplash.com/photo-1635372722656-389f87a941b7?w=800&q=80">
+        <div class="level-num-col">
+          <div class="level-num">VIII</div>
+          <div class="level-line"></div>
+        </div>
+        <div class="level-body">
+          <div class="level-siddhi">Vasitva · Absolute Control</div>
+          <div class="level-title">The Trial of Control</div>
+          <div class="level-setting">The Iron Citadel · Encounter: Sage Vishwamitra</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SIDDHIS -->
+<section id="siddhis">
+  <div class="section-inner">
+    <div style="text-align:center; margin-bottom: 1rem;" class="fade-up">
+      <div class="section-label">Divine Abilities</div>
+      <h2 class="section-title">The Eight Siddhis</h2>
+      <p class="section-body" style="margin: 0 auto; text-align: center;">Ancient powers bestowed upon Hanuman — each one reclaimed through a trial of blood, faith, and fire.</p>
+    </div>
+    <div class="siddhis-grid">
+
+      <div class="siddhi-card fade-up">
+        <svg class="siddhi-icon" viewBox="0 0 50 50" fill="none">
+          <circle cx="25" cy="25" r="22" stroke="#D4A017" stroke-width="0.8" opacity="0.4"/>
+          <circle cx="25" cy="25" r="8" fill="rgba(212,160,23,0.2)" stroke="#D4A017" stroke-width="1"/>
+          <circle cx="25" cy="25" r="2" fill="#D4A017"/>
+          <line x1="25" y1="3" x2="25" y2="13" stroke="#D4A017" stroke-width="1"/>
+          <line x1="25" y1="37" x2="25" y2="47" stroke="#D4A017" stroke-width="1"/>
+          <line x1="3" y1="25" x2="13" y2="25" stroke="#D4A017" stroke-width="1"/>
+          <line x1="37" y1="25" x2="47" y2="25" stroke="#D4A017" stroke-width="1"/>
+        </svg>
+        <div class="siddhi-name">Anima</div>
+        <div class="siddhi-sanskrit">अणिमा · Minute</div>
+        <div class="siddhi-desc">Reduce one's body to the size of an atom. Become invisible. Slip through the cracks of Kali's surveillance grid.</div>
+      </div>
+
+      <div class="siddhi-card fade-up">
+        <svg class="siddhi-icon" viewBox="0 0 50 50" fill="none">
+          <circle cx="25" cy="25" r="18" stroke="#FF6B1A" stroke-width="0.8" opacity="0.4" stroke-dasharray="3 3"/>
+          <circle cx="25" cy="25" r="10" fill="rgba(255,107,26,0.15)" stroke="#FF6B1A" stroke-width="1"/>
+          <line x1="25" y1="5" x2="25" y2="45" stroke="#FF6B1A" stroke-width="0.8" opacity="0.5"/>
+          <line x1="5" y1="25" x2="45" y2="25" stroke="#FF6B1A" stroke-width="0.8" opacity="0.5"/>
+          <circle cx="25" cy="25" r="3" fill="#FF6B1A"/>
+        </svg>
+        <div class="siddhi-name">Mahima</div>
+        <div class="siddhi-sanskrit">महिमा · Gigantic</div>
+        <div class="siddhi-desc">Expand one's body to an infinitely large size. Become a colossus. Wrestle mechs the height of skyscrapers.</div>
+      </div>
+
+      <div class="siddhi-card fade-up">
+        <svg class="siddhi-icon" viewBox="0 0 50 50" fill="none">
+          <polygon points="25,8 32,20 47,20 36,30 40,45 25,36 10,45 14,30 3,20 18,20" stroke="#D4A017" stroke-width="0.8" fill="rgba(212,160,23,0.08)"/>
+          <circle cx="25" cy="26" r="5" fill="rgba(212,160,23,0.3)" stroke="#D4A017"/>
+        </svg>
+        <div class="siddhi-name">Garima</div>
+        <div class="siddhi-sanskrit">गरिमा · Heavy</div>
+        <div class="siddhi-desc">Become infinitely heavy. Plant your feet and let the world's fury crash against you like waves upon stone. Immovable.</div>
+      </div>
+
+      <div class="siddhi-card fade-up">
+        <svg class="siddhi-icon" viewBox="0 0 50 50" fill="none">
+          <path d="M25 5 L25 45" stroke="#00FFCC" stroke-width="0.8" opacity="0.4"/>
+          <path d="M25 5 L35 20 L15 30 L25 45" stroke="#00FFCC" stroke-width="1.2" fill="none"/>
+          <circle cx="25" cy="5" r="3" fill="#00FFCC" opacity="0.8"/>
+          <circle cx="25" cy="45" r="2" fill="#00FFCC" opacity="0.4"/>
+        </svg>
+        <div class="siddhi-name">Laghima</div>
+        <div class="siddhi-sanskrit">लघिमा · Weightless</div>
+        <div class="siddhi-desc">Become lighter than air. Levitate. Glide on celestial wind currents. Double-jump and air-dash between cloud spires.</div>
+      </div>
+
+      <div class="siddhi-card fade-up">
+        <svg class="siddhi-icon" viewBox="0 0 50 50" fill="none">
+          <circle cx="10" cy="25" r="4" fill="rgba(212,160,23,0.3)" stroke="#D4A017"/>
+          <circle cx="40" cy="25" r="4" fill="rgba(212,160,23,0.3)" stroke="#D4A017"/>
+          <path d="M14 25 Q25 10 36 25" stroke="#D4A017" stroke-width="0.8" fill="none" stroke-dasharray="2 2"/>
+          <path d="M14 25 Q25 40 36 25" stroke="#D4A017" stroke-width="0.8" fill="none" stroke-dasharray="2 2"/>
+        </svg>
+        <div class="siddhi-name">Prapti</div>
+        <div class="siddhi-sanskrit">प्राप्ति · Range</div>
+        <div class="siddhi-desc">Reach any place instantly. Acquire any object from any distance. Teleport short ranges. Pull enemies like gravity.</div>
+      </div>
+
+      <div class="siddhi-card fade-up">
+        <svg class="siddhi-icon" viewBox="0 0 50 50" fill="none">
+          <path d="M25 8 C18 15, 8 20, 8 28 C8 37, 16 42, 25 42 C34 42, 42 37, 42 28 C42 20, 32 15, 25 8Z" stroke="#FF6B1A" stroke-width="0.8" fill="rgba(255,107,26,0.08)"/>
+          <circle cx="25" cy="28" r="6" stroke="#FF6B1A" fill="rgba(255,107,26,0.2)"/>
+          <circle cx="25" cy="28" r="2" fill="#FF6B1A"/>
+        </svg>
+        <div class="siddhi-name">Prakamya</div>
+        <div class="siddhi-sanskrit">प्राकाम्य · Irresistible Will</div>
+        <div class="siddhi-desc">Realize any desire. Breathe underwater. Walk through fire. See through Kali's most convincing holographic deceptions.</div>
+      </div>
+
+      <div class="siddhi-card fade-up">
+        <svg class="siddhi-icon" viewBox="0 0 50 50" fill="none">
+          <circle cx="25" cy="25" r="20" stroke="#D4A017" stroke-width="0.5" opacity="0.3"/>
+          <path d="M25 5 L30 20 L45 20 L33 30 L38 45 L25 35 L12 45 L17 30 L5 20 L20 20Z" stroke="#D4A017" stroke-width="0.8" fill="rgba(212,160,23,0.12)"/>
+        </svg>
+        <div class="siddhi-name">Isitva</div>
+        <div class="siddhi-sanskrit">ईशित्व · Lordship</div>
+        <div class="siddhi-desc">Absolute lordship over creation. Command lightning. Control weather patterns. Shut down Kali's electronics with divine storms.</div>
+      </div>
+
+      <div class="siddhi-card fade-up">
+        <svg class="siddhi-icon" viewBox="0 0 50 50" fill="none">
+          <circle cx="25" cy="25" r="12" stroke="#00FFCC" stroke-width="0.8" fill="rgba(0,255,204,0.06)"/>
+          <path d="M13 25 Q25 12 37 25" stroke="#00FFCC" stroke-width="0.8" fill="none"/>
+          <path d="M13 25 Q25 38 37 25" stroke="#00FFCC" stroke-width="0.8" fill="none"/>
+          <circle cx="25" cy="25" r="3" fill="#00FFCC" opacity="0.6"/>
+          <line x1="7" y1="18" x2="13" y2="23" stroke="#00FFCC" stroke-width="0.8"/>
+          <line x1="7" y1="32" x2="13" y2="27" stroke="#00FFCC" stroke-width="0.8"/>
+          <line x1="43" y1="18" x2="37" y2="23" stroke="#00FFCC" stroke-width="0.8"/>
+          <line x1="43" y1="32" x2="37" y2="27" stroke="#00FFCC" stroke-width="0.8"/>
+        </svg>
+        <div class="siddhi-name">Vasitva</div>
+        <div class="siddhi-sanskrit">वशित्व · Control</div>
+        <div class="siddhi-desc">Tame any creature. Influence any mind. Turn Kali's AI soldiers against their creator. The ultimate power — mastery over all.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ANTAGONIST -->
+<section id="antagonist">
+  <div class="section-inner">
+    <div class="antagonist-grid">
+      <div class="antagonist-text fade-up">
+        <div class="section-label">The Iron Darkness</div>
+        <h2 class="section-title">Kali Purusha<br>The Techno-Deity</h2>
+        <p class="section-body">
+          He is not simply evil. He is a force of an entire age. Kali Purusha has done what no demon before him
+          could: he made himself indispensable. His influence flows through every screen, every server, every
+          algorithm that shapes modern thought.
+        </p>
+        <br>
+        <p class="section-body">
+          He rules from the Iron Citadel — a fortress at the intersection of the physical and digital realms —
+          armed with a God-Slayer railgun powered by the collective sins of all humanity.
+        </p>
+
+        <div class="augment-list">
+          <div class="augment-item">
+            <div class="augment-num">01</div>
+            <div class="augment-text"><strong style="color:var(--saffron-light)">Nanotech Camouflage</strong> — Instead of Anima. Becomes molecularly invisible.</div>
+          </div>
+          <div class="augment-item">
+            <div class="augment-num">02</div>
+            <div class="augment-text"><strong style="color:var(--saffron-light)">Anti-Gravity Thrusters</strong> — Instead of Laghima. Commands the sky itself.</div>
+          </div>
+          <div class="augment-item">
+            <div class="augment-num">03</div>
+            <div class="augment-text"><strong style="color:var(--saffron-light)">Neural Control Arrays</strong> — Overrides the will of gods and kings alike.</div>
+          </div>
+          <div class="augment-item">
+            <div class="augment-num">04</div>
+            <div class="augment-text"><strong style="color:var(--saffron-light)">God-Slayer Railgun</strong> — Powered by the collective sins of all humanity.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="antagonist-visual fade-up">
+        <!-- Replace with dramatic Kali Purusha full-body concept art -->
+        <img class="antag-img" src="kalipurush.png" alt="Kali Purusha – the dark techno-deity" />
+        <div class="antag-overlay"></div>
+        <div class="antag-glow"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="section-inner">
+    <div class="features-header fade-up">
+      <div class="section-label">What Makes This Extraordinary</div>
+      <h2 class="section-title">Game Features</h2>
+    </div>
+    <div class="features-grid">
+
+      <div class="feature-card fade-up">
+        <div class="feature-icon">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+            <circle cx="20" cy="20" r="18" stroke="#D4A017" stroke-width="0.8" opacity="0.5"/>
+            <path d="M20 5 L23 14 L32 14 L25 20 L28 30 L20 24 L12 30 L15 20 L8 14 L17 14Z" stroke="#D4A017" stroke-width="1" fill="rgba(212,160,23,0.15)"/>
+          </svg>
+        </div>
+        <div class="feature-title">Morph & Evolve Mechanic</div>
+        <div class="feature-desc">Maruti's body physically transforms with each Siddhi unlocked — sharpening canine teeth, a growing spectral tail, expanding stature. By Level 8, he is no longer a boy. He is a god.</div>
+      </div>
+
+      <div class="feature-card fade-up">
+        <div class="feature-icon">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+            <rect x="4" y="8" width="32" height="24" rx="2" stroke="#FF6B1A" stroke-width="0.8" fill="rgba(255,107,26,0.08)"/>
+            <line x1="4" y1="16" x2="36" y2="16" stroke="#FF6B1A" stroke-width="0.5" opacity="0.5"/>
+            <circle cx="12" cy="26" r="3" fill="rgba(255,107,26,0.3)" stroke="#FF6B1A"/>
+            <circle cx="28" cy="26" r="3" fill="rgba(255,107,26,0.3)" stroke="#FF6B1A"/>
+            <line x1="12" y1="26" x2="28" y2="26" stroke="#FF6B1A" stroke-width="0.5" stroke-dasharray="2"/>
+          </svg>
+        </div>
+        <div class="feature-title">Mythopunk World Design</div>
+        <div class="feature-desc">Each of the 8 zones seamlessly blends ancient Hindu cosmography with cyberpunk dystopia — floating sky-cities, sunken ocean bridges, astral tunnels, and Himalayan server farms.</div>
+      </div>
+
+      <div class="feature-card fade-up">
+        <div class="feature-icon">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+            <path d="M20 4 C28 10, 36 16, 36 24 C36 32, 29 36, 20 36 C11 36, 4 32, 4 24 C4 16, 12 10, 20 4Z" stroke="#00FFCC" stroke-width="0.8" fill="rgba(0,255,204,0.06)"/>
+            <circle cx="20" cy="22" r="8" stroke="#00FFCC" stroke-width="0.5" stroke-dasharray="2 2"/>
+            <circle cx="20" cy="22" r="3" fill="rgba(0,255,204,0.4)"/>
+          </svg>
+        </div>
+        <div class="feature-title">8 Unique Siddhi Powers</div>
+        <div class="feature-desc">Every power completely changes how you navigate, fight, and solve puzzles. Shrink into vents. Expand into a titan. Teleport. Control the weather. No two levels play the same way.</div>
+      </div>
+
+      <div class="feature-card fade-up">
+        <div class="feature-icon">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+            <circle cx="20" cy="20" r="8" stroke="#D4A017" stroke-width="0.8" fill="rgba(212,160,23,0.1)"/>
+            <path d="M20 4 L20 12" stroke="#D4A017" stroke-width="1"/>
+            <path d="M20 28 L20 36" stroke="#D4A017" stroke-width="1"/>
+            <path d="M4 20 L12 20" stroke="#D4A017" stroke-width="1"/>
+            <path d="M28 20 L36 20" stroke="#D4A017" stroke-width="1"/>
+            <path d="M7.5 7.5 L13 13" stroke="#D4A017" stroke-width="0.8"/>
+            <path d="M27 27 L32.5 32.5" stroke="#D4A017" stroke-width="0.8"/>
+            <path d="M32.5 7.5 L27 13" stroke="#D4A017" stroke-width="0.8"/>
+            <path d="M13 27 L7.5 32.5" stroke="#D4A017" stroke-width="0.8"/>
+          </svg>
+        </div>
+        <div class="feature-title">9 Sacred Nidhis System</div>
+        <div class="feature-desc">Each Nidhi is a divine treasure with in-game currency value, story relevance, and gate-keeping function. Collecting all 9 triggers the final awakening cinematic.</div>
+      </div>
+
+      <div class="feature-card fade-up">
+        <div class="feature-icon">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+            <rect x="6" y="14" width="28" height="18" rx="2" stroke="#FF6B1A" stroke-width="0.8" fill="rgba(255,107,26,0.05)"/>
+            <path d="M14 14 L14 10 C14 7 18 4 20 4 C22 4 26 7 26 10 L26 14" stroke="#FF6B1A" stroke-width="0.8" fill="none"/>
+            <circle cx="20" cy="23" r="4" fill="rgba(255,107,26,0.3)" stroke="#FF6B1A"/>
+          </svg>
+        </div>
+        <div class="feature-title">Mythological Encounters</div>
+        <div class="feature-desc">Every level features a Chiranjivi or Sage — Sugriva, Vibhishana, Lord Shiva, Sage Vishwamitra — each delivering trial, wisdom, and the next thread of Hanuman's fractured memory.</div>
+      </div>
+
+      <div class="feature-card fade-up">
+        <div class="feature-icon">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+            <polygon points="20,4 36,32 4,32" stroke="#00FFCC" stroke-width="0.8" fill="rgba(0,255,204,0.06)"/>
+            <polygon points="20,12 30,28 10,28" stroke="#00FFCC" stroke-width="0.5" fill="rgba(0,255,204,0.1)" opacity="0.5"/>
+            <circle cx="20" cy="24" r="3" fill="rgba(0,255,204,0.5)"/>
+          </svg>
+        </div>
+        <div class="feature-title">The Final Transformation</div>
+        <div class="feature-desc">The climax shifts you into playing as Maha-Vira Hanuman himself — a god-scale final battle where you pull Kali's satellite network down from orbit with your tail and reshape the world's fate.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="gallery-header fade-up">
+    <div class="section-label">Visual World</div>
+    <h2 class="section-title">Gallery</h2>
+  </div>
+  <div class="gallery-mosaic">
+    <!-- Replace all with actual in-game screenshots or concept art -->
+    <div class="gal-item gal-1">
+      <img src="visual1.png" alt="Ancient temple ruins at twilight" />
+    </div>
+    <div class="gal-item gal-2">
+      <img src="visual2.png" alt="Sky-City of Amaravati" />
+    </div>
+    <div class="gal-item gal-3">
+      <img src="visual3.png" alt="Kishkindha junkyard level" />
+    </div>
+    <div class="gal-item gal-4">
+      <img src="visual4.png" alt="Frozen peaks of Kailash" />
+    </div>
+    <div class="gal-item gal-5">
+      <img src="visual5.png" alt="Lunar Observatory level" />
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CLIMAX -->
+<section id="climax">
+  <div class="climax-inner fade-up">
+    <div class="climax-divider"><span class="om-symbol">ॐ</span></div>
+    <h2 class="climax-quote">"The amnesia is broken.<br>The Ghost of the Treta Yuga returns."</h2>
+    <p class="climax-body">
+      When Maruti touches the final relic, the nine Nidhis circle him in a golden halo of light.
+      The 17-year-old boy dissolves. A titan rises. The shadow of a mountain-lifting deity towers over
+      the Iron Citadel's final chamber — and for the first time in an age, Maha-Vira Hanuman remembers everything.
+      <br><br>
+      Kali is not killed — he is a spirit of time itself, and cannot die. But he is bound. Imprisoned in the void.
+      The KaliNetwork shuts down. The world exhales. A new Satya Yuga begins.
+      <br><br>
+      Somewhere in a lush green forest, a 17-year-old boy wakes up — holding a small, mace-shaped pendant.
+    </p>
+    <div class="climax-divider"><span class="om-symbol">॥</span></div>
+    <div class="hero-cta-row" style="justify-content:center; margin-top: 3rem;">
+      <a href="#hero" class="btn-primary">Play Maruti</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Maruti</div>
+  <ul class="footer-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#characters">Characters</a></li>
+    <li><a href="#levels">Levels</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+  </ul>
+  <div class="footer-copy">© 2026 Maruti. All rights reserved. Jai Bajrang Bali.</div>
+</footer>
+
+<script>
+  // Intersection Observer for fade-up
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Level timeline interactivity
+  const levelItems = document.querySelectorAll('.level-item');
+  const panelNum = document.getElementById('panelNum');
+  const panelImg = document.getElementById('panelImg');
+  const panelSiddhi = document.getElementById('panelSiddhi');
+  const panelTitle = document.getElementById('panelTitle');
+  const panelDesc = document.getElementById('panelDesc');
+  const panelUnlock = document.getElementById('panelUnlock');
+
+  levelItems.forEach(item => {
+    item.addEventListener('click', () => {
+      levelItems.forEach(i => i.classList.remove('active-level'));
+      item.classList.add('active-level');
+      panelNum.textContent = item.dataset.num;
+      panelImg.src = item.dataset.img;
+      panelImg.alt = item.dataset.title;
+      panelSiddhi.textContent = item.dataset.siddhi;
+      panelTitle.textContent = item.dataset.title;
+      panelDesc.textContent = item.dataset.desc;
+      panelUnlock.textContent = item.dataset.unlock;
+    });
+  });
+
+  // Parallax subtle on hero
+  window.addEventListener('scroll', () => {
+    const scrolled = window.pageYOffset;
+    const hero = document.getElementById('hero');
+    if (hero) {
+      const grid = hero.querySelector('.hero-grid');
+      if (grid) grid.style.transform = `translateY(${scrolled * 0.3}px)`;
+    }
+  });
+</script>
+
+</body>
+</html>
